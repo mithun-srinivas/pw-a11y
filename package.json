@@ -1,0 +1,42 @@
+{
+  "name": "@a11y-tools/pw-a11y",
+  "version": "1.0.0",
+  "description": "Plug-and-play accessibility testing for Playwright - no test file modifications required",
+  "main": "src/runner.js",
+  "bin": {
+    "pw-a11y": "./bin/pw-a11y.js"
+  },
+  "scripts": {
+    "test": "node bin/pw-a11y.js test"
+  },
+  "keywords": [
+    "playwright",
+    "accessibility",
+    "a11y",
+    "axe-core",
+    "wcag",
+    "testing",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "axe-core": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ]
+}
