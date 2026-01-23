@@ -95,6 +95,24 @@ ${i + 1}. ${impactIcon} [${(v.impact || 'unknown').toUpperCase()}] ${v.id}
 `;
   }
 
+  // Add passed tests section
+  if (results.passes && results.passes.length > 0) {
+    report += `
+══════════════════════════════════════════════════════════════
+                      PASSED CHECKS (${results.passes.length})
+══════════════════════════════════════════════════════════════
+`;
+
+    results.passes.forEach((p, i) => {
+      const tags = p.tags ? p.tags.filter(t => t.startsWith('wcag') || t.startsWith('best-practice')).join(', ') : '';
+      report += `
+${i + 1}. ✅ ${p.id}
+   ${p.description}
+   Elements Passed: ${p.nodes.length}${tags ? `\n   Tags: ${tags}` : ''}
+`;
+    });
+  }
+
   return report;
 }
 
