@@ -95,6 +95,41 @@ ${i + 1}. ${impactIcon} [${(v.impact || 'unknown').toUpperCase()}] ${v.id}
 `;
   }
 
+  // Add needs review section (incomplete checks)
+  if (results.incomplete && results.incomplete.length > 0) {
+    report += `
+══════════════════════════════════════════════════════════════
+                   NEEDS REVIEW (${results.incomplete.length})
+══════════════════════════════════════════════════════════════
+`;
+
+    results.incomplete.forEach((inc, i) => {
+      const impactIcon = {
+        critical: '🔴',
+        serious: '🟠',
+        moderate: '🟡',
+        minor: '🟢'
+      }[inc.impact] || '⚪';
+
+      report += `
+${i + 1}. ${impactIcon} [${(inc.impact || 'unknown').toUpperCase()}] ${inc.id}
+   ${inc.description}
+   
+   Help: ${inc.helpUrl}
+   
+   Elements to Review (${inc.nodes.length}):
+`;
+      inc.nodes.forEach((node, j) => {
+        const selector = node.target.join(' > ');
+        report += `   ${j + 1}. ${selector}\n`;
+        if (node.message) {
+          report += `      → ${node.message}\n`;
+        }
+      });
+      report += '\n';
+    });
+  }
+
   // Add passed tests section
   if (results.passes && results.passes.length > 0) {
     report += `
